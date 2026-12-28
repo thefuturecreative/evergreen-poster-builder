@@ -97,7 +97,8 @@ function compose(state, faces, H, M, p) {
       size *= 0.95;
     }
     // Balance the lines so a heading never ends with one stranded word.
-    for (let w = maxW * 0.97; lines.length > 1 && w > maxW * 0.4; w -= maxW * 0.03) {
+    const widest = Math.max(...s.split(' ').map((q) => face.width(q, size))) + 2; // never split a word
+    for (let w = maxW * 0.97; lines.length > 1 && w > Math.max(maxW * 0.4, widest); w -= maxW * 0.03) {
       const tighter = wrap(face, s, size, w);
       if (tighter.length > lines.length || tighter.some((l) => face.width(l, size) > w)) break;
       lines = tighter;
@@ -193,7 +194,7 @@ function compose(state, faces, H, M, p) {
     y += L.h + p.gap;
   }
 
-  // ---- Creative Mindsets (left, larger) + Reflecting on Change (right) ----
+  // ---- Creative Mindsets (left, larger) + Identified Growth (right) ----
   {
     const y0 = y, g = 84, pad = p.pad, ca = content('mindsets'), cb = content('change');
     let best;

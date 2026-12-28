@@ -44,7 +44,7 @@ Most edits happen in **`js/config.js`**.
 
 To swap a font, put a static `.ttf` file (not a variable font) in `assets/fonts` and change its `file` name in `js/config.js`.
 
-After changing the layout, fonts or colors, open <http://localhost:8123/tests/>. It checks over 2,000 combinations for overflow, overlaps, safe margins, contrast and PDF size, and takes about 15 seconds.
+After changing the layout, fonts or colors, open <http://localhost:8123/tests/>. It checks over 4,000 combinations for overflow, overlaps, safe margins, contrast and PDF size, and takes about 30 seconds.
 
 ## How it works
 

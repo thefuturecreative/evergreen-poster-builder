@@ -44,6 +44,11 @@ export function check(state, faces) {
   const L = layoutPoster(state, faces), errs = [], safe = 72, e = 2;
   if (!L.fits) errs.push('does not fit');
   const inside = (x1, y1, x2, y2, what) => { if (x1 < safe || y1 < safe || x2 > L.width - safe || y2 > L.height - safe) errs.push(`${what} outside safe margin`); };
+  // Heading words must stay whole.
+  const words = new Set(['defineTitle', 'studentsTitle', 'educatorTitle', 'mindsetsTitle', 'changeTitle', 'growthTitle'].flatMap((k) => state[k].split(' ')));
+  for (const i of L.items) if (i.t === 'text' && ['define', 'mindsets', 'change', 'growth'].includes(i.tag) && !['body', 'ital'].includes(i.font)) {
+    for (const w of i.str.split(' ')) if (!words.has(w)) errs.push(`heading word split: "${w}"`);
+  }
   const reg = Object.fromEntries(L.regions.map((r) => [r.name, r]));
   for (const i of L.items) {
     if (i.t === 'text') {
@@ -71,6 +76,7 @@ export function check(state, faces) {
 
 export const stateFor = (o) => ({ ...DEFAULTS, word: 'Connection', name: 'Alexandra Montgomery-Okafor', subject: 'Grade 5 Humanities', speak: 'yes', ...o });
 
+const TITLE_SETS = { '': {}, '/long titles': LONG_TITLES, '/old titles': { changeTitle: 'Reflecting on Change' }, '/big words': { defineTitle: 'Understanding Resourcefulness', mindsetsTitle: 'Interdisciplinary Experimentation', changeTitle: 'Professional Transformation', growthTitle: 'Strengthening Collaboration' } };
 const SHAPES = { landscape: { w: 1600, h: 1100 }, portrait: { w: 1000, h: 1500 }, panorama: { w: 2400, h: 700 }, wide: { w: 2400, h: 1000 }, tall: { w: 400, h: 1600 }, none: null };
 
 /** The full matrix, as independent groups that can run side by side in workers. */
@@ -89,8 +95,8 @@ export function runGroup({ font, size, texts }, faces) {
       run(`${palette}/${font}/${size}/pineapple ${speak}`, stateFor({ palette, font, size, speak, name: '', subject: '', ...TEXTS.short, image: SHAPES.landscape }));
     }
   } else {
-    for (const word of WORDS) for (const [ik, image] of Object.entries(SHAPES)) for (const long of [false, true]) {
-      run(`${font}/${size}/${texts}/${word.slice(0, 12)}/${ik}${long ? '/long titles' : ''}`, stateFor({ font, size, word, image, ...TEXTS[texts], ...(long ? LONG_TITLES : {}) }));
+    for (const word of WORDS) for (const [ik, image] of Object.entries(SHAPES)) for (const [set, titles] of Object.entries(TITLE_SETS)) {
+      run(`${font}/${size}/${texts}/${word.slice(0, 12)}/${ik}${set}`, stateFor({ font, size, word, image, ...TEXTS[texts], ...titles }));
     }
   }
   return out;

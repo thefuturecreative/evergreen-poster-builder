@@ -1,5 +1,5 @@
 // Connects the form to the poster: state, live preview, warnings, download, reset.
-import { DEFAULTS, FIELDS, FONTS, PALETTES, SIZES, MAX_CHARS, DPI, REQUIRE_IMAGE, SMALL_TEXT_POINTS } from './config.js';
+import { DEFAULTS, OLD_DEFAULTS, FIELDS, FONTS, PALETTES, SIZES, MAX_CHARS, DPI, REQUIRE_IMAGE, SMALL_TEXT_POINTS } from './config.js';
 import { loadFonts } from './fonts.js';
 import { layoutPoster, unsupported, tidy } from './layout.js';
 import { renderSVG } from './render-svg.js';
@@ -37,7 +37,7 @@ function fillForm() {
   }
 }
 function restore(saved) {
-  for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k]) state[k] = saved[k];
+  for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && !OLD_DEFAULTS[k]?.includes(saved[k])) state[k] = saved[k];
   if (!FONTS[state.font]) state.font = DEFAULTS.font;
   if (!PALETTES[state.palette]) state.palette = DEFAULTS.palette;
   if (!SIZES[state.size]) state.size = DEFAULTS.size;

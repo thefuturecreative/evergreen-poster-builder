@@ -1,8 +1,11 @@
+import { DEFAULTS } from './config.js';
+
 // Remembers work in progress in this browser only. Nothing is sent anywhere.
 const KEY = 'evergreen-poster-v1', DB = 'evergreen-poster';
 
 export function saveText(state) {
-  const { image, ...rest } = state;
+  // Save only what differs from the defaults, so later wording changes reach everyone.
+  const rest = Object.fromEntries(Object.keys(DEFAULTS).filter((k) => state[k] !== DEFAULTS[k]).map((k) => [k, state[k]]));
   try { localStorage.setItem(KEY, JSON.stringify(rest)); return true; } catch { return false; }
 }
 export function loadText() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
