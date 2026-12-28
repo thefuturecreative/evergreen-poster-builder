@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflective Poster Builder · Evergreen School</title>
+<meta name="description" content="Create a print-ready poster reflecting on your creative teaching journey.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="assets/pineapple.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Reflective Poster Builder</h1>
+    <p>Evergreen School · Creativity Workshop, January 2027</p>
+  </div>
+  <p class="private">Your words and image stay in this browser. Nothing is uploaded.</p>
+</header>
+
+<main>
+  <form id="form" autocomplete="off" novalidate>
+
+    <details open data-section="word">
+      <summary><span>Your word</span><i></i></summary>
+      <div class="in">
+        <label for="word">The one word you chose in the workshop</label>
+        <input id="word" name="word" class="big" maxlength="30" placeholder="Connection">
+        <p class="msg" data-msg="word"></p>
+      </div>
+    </details>
+
+    <details open data-section="style">
+      <summary><span>Style and print size</span></summary>
+      <div class="in">
+        <fieldset><legend>Typography</legend><div id="fonts" class="cards three"></div></fieldset>
+        <fieldset><legend>Accent color</legend><div id="palettes" class="swatches"></div></fieldset>
+        <fieldset><legend>Print size</legend><div id="sizes" class="cards two"></div></fieldset>
+      </div>
+    </details>
+
+    <details data-section="define">
+      <summary><span>Define creativity</span><i></i></summary>
+      <div class="in">
+        <div data-title="defineTitle"></div>
+        <div class="pair">
+          <div data-title="studentsTitle" data-label="First subheading"></div>
+          <div data-field="students">Define creativity as it applies to your students.</div>
+        </div>
+        <div class="pair">
+          <div data-title="educatorTitle" data-label="Second subheading"></div>
+          <div data-field="educator">Define creativity as it applies to your teaching practice.</div>
+        </div>
+      </div>
+    </details>
+
+    <details data-section="mindsets">
+      <summary><span>Creative mindsets in action</span><i></i></summary>
+      <div class="in">
+        <div data-title="mindsetsTitle"></div>
+        <div data-field="mindsets">Identify the creative mindset or mindsets that have been particularly prevalent in your work throughout the program. Explain how they support students in expressing creativity. Include a specific example from a toolkit developed or implemented this year.</div>
+      </div>
+    </details>
+
+    <details data-section="change">
+      <summary><span>Reflecting on change</span><i></i></summary>
+      <div class="in">
+        <div data-title="changeTitle"></div>
+        <div data-field="change">How has developing or implementing your chosen mindset(s) changed your attitude or approach to teaching for creativity?</div>
+      </div>
+    </details>
+
+    <details data-section="growth">
+      <summary><span>Building on your growth</span><i></i></summary>
+      <div class="in">
+        <div data-title="growthTitle"></div>
+        <div data-field="growth">How do you intend to build on this growth as you complete the academic year and transition into next year? Describe an explicit, measurable goal and what observable success might look like.</div>
+
+        <div class="visual" id="image-block">
+          <h3>Visualizing success</h3>
+          <p>Upload one of these:</p>
+          <ul>
+            <li>A photo or scan of your own hand-drawn illustration of a future classroom moment that shows observable success.</li>
+            <li>An existing artifact that shows success, if you have already implemented your toolkit.</li>
+          </ul>
+          <input type="file" id="file" accept="image/*" class="sr">
+          <label for="file" class="drop" id="drop"><b id="drop-text">Choose an image</b><span>or drop it here. JPG or PNG works best.</span></label>
+          <p class="hint">For a sharp poster, scan a letter-size drawing at 600 DPI. A phone photo works too: use the rear camera, full resolution, in good light.</p>
+          <p class="msg" data-msg="image" id="image-msg"></p>
+          <div id="image-controls" hidden>
+            <div id="dpi" class="note" role="status"></div>
+            <button type="button" id="fit-dpi" class="quiet" hidden>Shrink image to reach 300 DPI</button>
+            <label class="slide">Printed size <input type="range" name="imgSize" min="0.35" max="1" step="0.01"><output></output></label>
+            <label class="slide">Zoom in <input type="range" name="imgZoom" min="1" max="3" step="0.01"><output></output></label>
+            <label class="slide">Left / right <input type="range" name="imgX" min="0" max="1" step="0.01"><output></output></label>
+            <label class="slide">Up / down <input type="range" name="imgY" min="0" max="1" step="0.01"><output></output></label>
+            <p class="hint" id="pan-hint">Zoom in to reposition the image. You can also drag it on the poster.</p>
+            <label for="caption">Short caption <em>optional</em></label>
+            <input id="caption" name="caption" maxlength="100">
+            <button type="button" id="remove-image" class="quiet">Remove image</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details data-section="about">
+      <summary><span>About you</span></summary>
+      <div class="in">
+        <label for="name">Educator name <em>optional</em></label>
+        <input id="name" name="name" maxlength="70">
+        <label for="subject">Subject, grade level, or area of responsibility <em>optional</em></label>
+        <input id="subject" name="subject" maxlength="90">
+        <fieldset class="speak">
+          <legend>Would you be willing to speak about your professional learning journey during the April celebration?</legend>
+          <label><input type="radio" name="speak" value="yes"> Yes</label>
+          <label><input type="radio" name="speak" value="no"> No</label>
+          <p class="hint">If you are unsure, select No.</p>
+          <p class="hint">Yes adds a small pineapple to your poster. It shows you are open to being considered. It is not a commitment or a guaranteed slot.</p>
+        </fieldset>
+      </div>
+    </details>
+
+    <button type="button" id="reset" class="quiet danger">Reset poster</button>
+  </form>
+
+  <section class="stage" aria-label="Poster preview">
+    <div class="bar">
+      <p id="progress" role="status"></p>
+      <button type="button" id="zoom" class="quiet" aria-pressed="false">Enlarge</button>
+      <button type="button" id="download" class="primary" disabled>Download PDF</button>
+    </div>
+    <div id="issues" role="alert"></div>
+    <div id="warnings" role="status"></div>
+    <div id="scroller"><div id="poster"><p class="loading">Loading fonts…</p></div></div>
+    <p id="size-note" class="hint"></p>
+  </section>
+</main>
+
+<dialog id="dialog"><h2></h2><p></p><div><button type="button" class="quiet" value="no"></button><button type="button" class="primary" value="yes"></button></div></dialog>
+<noscript>This poster builder needs JavaScript turned on.</noscript>
+<script src="assets/vendor/fontkit.umd.min.js" defer></script>
+<script src="assets/vendor/pdf-lib.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

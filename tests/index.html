@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Poster layout tests</title>
+<style>
+body { font: 16px/1.4 system-ui, sans-serif; margin: 24px; background: #eceff1; color: #1e2430; }
+#sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 20px; align-items: start; }
+figure { margin: 0; } figure svg { width: 100%; display: block; background: #fff; box-shadow: 0 1px 8px #0003; } figcaption { font-size: 13px; padding: 6px 0; }
+#sheet text { font-kerning: normal; font-variant-ligatures: none; font-feature-settings: "calt" 0; text-rendering: geometricPrecision; white-space: pre; }
+.fail { color: #a3211b; font-weight: 700; } pre { white-space: pre-wrap; }
+</style></head><body>
+<h1>Poster layout tests</h1>
+<p id="result">Running…</p><pre id="fails" class="fail"></pre><div id="sheet"></div>
+<script src="../assets/vendor/fontkit.umd.min.js"></script>
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script type="module" src="tests.js"></script>
+</body></html>
